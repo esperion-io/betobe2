@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array Format Test</title>
+</head>
+<body>
+    <h1>Array Format Test</h1>
+    <div id="result"></div>
+    
+    <script>
+        // Test the array formatting function
+        const formatPostgresArray = (arr) => {
+            if (!Array.isArray(arr) || arr.length === 0) return null;
+            return `{${arr.map(item => `"${item.replace(/"/g, '\\"')}"`).join(',')}}`;
+        };
+        
+        // Test data
+        const testArrays = {
+            product_categories: ["food_beverage", "electronics_technology"],
+            sourcing_locations: ["china", "australia"],
+            price_adjustment_frequency: ["monthly", "quarterly"],
+            automated_processes: ["inventory_tracking", "order_processing"],
+            pain_points: ["high_shipping_costs", "long_lead_times"]
+        };
+        
+        const result = document.getElementById('result');
+        result.innerHTML = '<h2>Formatted Arrays:</h2>';
+        
+        for (const [key, array] of Object.entries(testArrays)) {
+            const formatted = formatPostgresArray(array);
+            result.innerHTML += `<p><strong>${key}:</strong> ${formatted}</p>`;
+        }
+        
+        // Test edge cases
+        result.innerHTML += '<h2>Edge Cases:</h2>';
+        result.innerHTML += `<p><strong>Empty array:</strong> ${formatPostgresArray([])}</p>`;
+        result.innerHTML += `<p><strong>Null:</strong> ${formatPostgresArray(null)}</p>`;
+        result.innerHTML += `<p><strong>Values with quotes:</strong> ${formatPostgresArray(['test"with"quotes', 'normal'])}</p>`;
+    </script>
+</body>
+</html>

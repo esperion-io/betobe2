@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Form Submission</title>
+</head>
+<body>
+    <h1>Test Form Submission</h1>
+    <button onclick="testSubmission()">Test Submit</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testSubmission() {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Testing submission...';
+            
+            const testData = {
+                product_categories: ["food_beverage", "electronics_technology"],
+                annual_volume: "500k_2m",
+                customers: "Test customers",
+                sourcing_locations: ["china", "australia"],
+                pricing_review: "quarterly",
+                logistics_challenge: "Test logistics challenge",
+                inventory_tracking: "spreadsheets",
+                inventory_turnover: "3_to_6",
+                pricing_method: "cost_plus",
+                price_adjustment_frequency: ["monthly", "quarterly"],
+                automated_processes: ["inventory_tracking", "order_processing"],
+                pain_points: ["high_shipping_costs", "long_lead_times"],
+                userAgent: "Test User Agent",
+                timestamp: new Date().toISOString()
+            };
+            
+            // Helper function to convert JavaScript array to PostgreSQL array format
+            const formatPostgresArray = (arr) => {
+                if (!Array.isArray(arr) || arr.length === 0) return null;
+                return `{${arr.map(item => `"${item.replace(/"/g, '\\"')}"`).join(',')}}`;
+            };
+            
+            const supabaseData = {
+                product_categories: formatPostgresArray(testData.product_categories),
+                annual_volume: testData.annual_volume,
+                customers: testData.customers,
+                sourcing_regions: formatPostgresArray(testData.sourcing_locations),
+                pricing_review: testData.pricing_review,
+                logistics_challenge: testData.logistics_challenge,
+                inventory_tracking: testData.inventory_tracking,
+                inventory_turnover: testData.inventory_turnover,
+                pricing_method: testData.pricing_method,
+                price_adjustment_frequency: formatPostgresArray(testData.price_adjustment_frequency),
+                automated_processes: formatPostgresArray(testData.automated_processes),
+                pain_points: formatPostgresArray(testData.pain_points),
+                user_agent: testData.userAgent,
+                submission_timestamp: testData.timestamp,
+                ip_address: null
+            };
+            
+            try {
+                const response = await fetch('https://cbilhubdbwwolmowootb.supabase.co/rest/v1/questionnaire_responses', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNiaWxodWJkYnd3b2xtb3dvb3RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI5ODM0MDAsImV4cCI6MjA3ODU1OTQwMH0.7i9-A-jQME813UXS4YfF2MCi23MHMmQzQOk_hp_fvFI',
+                        'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNiaWxodWJkYnd3b2xtb3dvb3RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI5ODM0MDAsImV4cCI6MjA3ODU1OTQwMH0.7i9-A-jQME813UXS4YfF2MCi23MHMmQzQOk_hp_fvFI',
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify(supabaseData)
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+                    throw new Error(`Supabase API error: ${response.status} - ${JSON.stringify(errorData)}`);
+                }
+                
+                result.innerHTML = '<span style="color: green;">✅ Test submission successful!</span>';
+                console.log('Test submission successful:', supabaseData);
+                
+            } catch (error) {
+                result.innerHTML = `<span style="color: red;">❌ Error: ${error.message}</span>`;
+                console.error('Test submission error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

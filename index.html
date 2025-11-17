@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry and Market Report - Questionnaire</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <!-- Logo - PNG format for high quality -->
+            <div class="logo">
+                <img src="src/assets/logo1.png" alt="BETOBE Logo" class="logo-image">
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1 class="main-title">Unlock Profitable Growth with a Custom Market Report</h1>
+            <p class="subtitle">Answer a few targeted questions to receive a tailored industry & market report with clear recommendations to <strong>reduce costs</strong>, <strong>boost margins</strong>, and <strong>scale smarter</strong>.</p>
+            <p class="subtitle"><em>Quick, actionable, and built around your business.</em></p>
+        </section>
+
+        <section class="questionnaire-section">
+            <!-- Progress Bar -->
+            <div class="progress-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Survey completion progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="current-section" aria-live="polite">Section 1 of 7</span>
+                    <span id="progress-percentage" aria-live="polite">0% Complete</span>
+                </div>
+            </div>
+
+            <form id="questionnaire-form" class="questionnaire-form" role="form" aria-label="Business Questionnaire Form">
+                <!-- Survey Sections Container -->
+                <div class="survey-container" id="survey-container">
+                    
+                    <!-- Section 1: Business Profile -->
+                    <div class="survey-section active" data-section="1" data-section-name="Business Profile">
+                        <fieldset class="form-section">
+                            <legend>Section 1: Business Profile</legend>
+                    
+                    <div class="question-group">
+                        <label class="question-label">What product categories do you primarily import and distribute?</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="product_categories" value="food_beverage">
+                                <span>Food & Beverage</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="product_categories" value="electronics_technology">
+                                <span>Electronics & Technology</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="product_categories" value="industrial_equipment">
+                                <span>Industrial Equipment & Machinery</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="product_categories" value="building_materials">
+                                <span>Building Materials & Hardware</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="product_categories" value="consumer_goods">
+                                <span>Consumer Goods & Retail Products</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="product_categories" value="healthcare_medical">
+                                <span>Healthcare & Medical Supplies</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="product_categories" value="automotive_parts">
+                                <span>Automotive Parts & Accessories</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="product_categories" value="other">
+                                <span>Other:</span>
+                                <input type="text" name="product_categories_other" class="other-input" placeholder="Please specify">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label class="question-label">What is your approximate annual import volume (in NZD)?</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="annual_volume" value="under_500k" required>
+                                <span>Under $500,000</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="annual_volume" value="500k_2m">
+                                <span>$500,000 - $2 million</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="annual_volume" value="2m_5m">
+                                <span>$2 million - $5 million</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="annual_volume" value="5m_10m">
+                                <span>$5 million - $10 million</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="annual_volume" value="over_10m">
+                                <span>Over $10 million</span>
+                            </label>
+                        </div>
+                    </div>
+
+                            <div class="question-group">
+                                <label class="question-label" for="customers">Who are your customers?</label>
+                                <textarea id="customers" name="customers" class="textarea-input" placeholder="Please describe your customer base..." rows="3"></textarea>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <!-- Section 2: Supplier Relationships & Sourcing -->
+                    <div class="survey-section" data-section="2" data-section-name="Supplier Relationships & Sourcing">
+                        <fieldset class="form-section">
+                            <legend>Section 2: Supplier Relationships & Sourcing</legend>
+                    
+                    <div class="question-group">
+                        <label class="question-label">Where do you source most of your products from? (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sourcing_locations" value="china">
+                                <span>China</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sourcing_locations" value="australia">
+                                <span>Australia</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sourcing_locations" value="united_states">
+                                <span>United States</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sourcing_locations" value="europe">
+                                <span>Europe (UK, Germany, etc.)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sourcing_locations" value="southeast_asia">
+                                <span>Southeast Asia (excluding China)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sourcing_locations" value="other">
+                                <span>Other:</span>
+                                <input type="text" name="sourcing_locations_other" class="other-input" placeholder="Please specify">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label class="question-label">How often do you review and compare supplier pricing?</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_review" value="monthly">
+                                <span>Monthly</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_review" value="quarterly">
+                                <span>Quarterly</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_review" value="annually">
+                                <span>Annually</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_review" value="when_issues">
+                                <span>Only when issues arise</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_review" value="never">
+                                <span>Never systematically</span>
+                            </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                    </div>
+
+                    <!-- Section 3: Logistics & Shipping -->
+                    <div class="survey-section" data-section="3" data-section-name="Logistics & Shipping">
+                        <fieldset class="form-section">
+                            <legend>Section 3: Logistics & Shipping</legend>
+                    
+                    <div class="question-group">
+                        <label class="question-label" for="logistics_challenge">What is your biggest challenge in logistics and shipping?</label>
+                            <textarea id="logistics_challenge" name="logistics_challenge" class="textarea-input" placeholder="Please describe your main logistics challenges..." rows="3"></textarea>
+                        </div>
+                        </fieldset>
+                    </div>
+
+                    <!-- Section 4: Inventory Management -->
+                    <div class="survey-section" data-section="4" data-section-name="Inventory Management">
+                        <fieldset class="form-section">
+                            <legend>Section 4: Inventory Management</legend>
+                    
+                    <div class="question-group">
+                        <label class="question-label">How do you currently track and manage inventory?</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_tracking" value="spreadsheets">
+                                <span>Spreadsheets (Excel/Google Sheets)</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_tracking" value="basic_software">
+                                <span>Basic inventory software</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_tracking" value="erp_wms">
+                                <span>Comprehensive ERP/WMS system</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_tracking" value="manual">
+                                <span>Manual tracking (paper-based)</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_tracking" value="third_party">
+                                <span>Third-party logistics provider manages it</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_tracking" value="other">
+                                <span>Other:</span>
+                                <input type="text" name="inventory_tracking_other" class="other-input" placeholder="Please specify">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label class="question-label">What is your average inventory turnover rate?</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_turnover" value="less_than_3">
+                                <span>Less than 3 times per year</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_turnover" value="3_to_6">
+                                <span>3-6 times per year</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_turnover" value="6_to_12">
+                                <span>6-12 times per year</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_turnover" value="more_than_12">
+                                <span>More than 12 times per year</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="inventory_turnover" value="not_sure">
+                                <span>Not sure / Don't measure this</span>
+                            </label>
+                            </div>
+                        </div>
+                    </div>
+                        </fieldset>
+                    </div>
+
+                    <!-- Section 5: Cost Structure & Pricing -->
+                    <div class="survey-section" data-section="5" data-section-name="Cost Structure & Pricing">
+                        <fieldset class="form-section">
+                            <legend>Section 5: Cost Structure & Pricing</legend>
+                    
+                    <div class="question-group">
+                        <label class="question-label">How do you currently calculate your pricing and margins?</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_method" value="cost_plus">
+                                <span>Cost-plus markup (fixed percentage)</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_method" value="competitive">
+                                <span>Competitive pricing (match market rates)</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_method" value="value_based">
+                                <span>Value-based pricing</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_method" value="dynamic">
+                                <span>Dynamic pricing based on demand</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_method" value="ad_hoc">
+                                <span>Ad-hoc / varies by product</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="pricing_method" value="other">
+                                <span>Other:</span>
+                                <input type="text" name="pricing_method_other" class="other-input" placeholder="Please specify">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label class="question-label">How often do you adjust the prices of your products?</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="price_adjustment_frequency" value="weekly">
+                                <span>Weekly</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="price_adjustment_frequency" value="bi_weekly">
+                                <span>Bi-weekly</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="price_adjustment_frequency" value="monthly">
+                                <span>Monthly</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="price_adjustment_frequency" value="quarterly">
+                                <span>Quarterly</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="price_adjustment_frequency" value="annually">
+                                <span>Annually</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="price_adjustment_frequency" value="other">
+                                <span>Other:</span>
+                                <input type="text" name="price_adjustment_frequency_other" class="other-input" placeholder="Please specify">
+                            </label>
+                        </div>
+                    </div>
+                        </fieldset>
+                    </div>
+
+                    <!-- Section 6: Technology & Processes -->
+                    <div class="survey-section" data-section="6" data-section-name="Technology & Processes">
+                        <fieldset class="form-section">
+                            <legend>Section 6: Technology & Processes</legend>
+                    
+                    <div class="question-group">
+                        <label class="question-label">Which business processes are currently automated in your operations? (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="automated_processes" value="order_processing">
+                                <span>Order processing</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="automated_processes" value="inventory_tracking">
+                                <span>Inventory tracking</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="automated_processes" value="invoicing_payments">
+                                <span>Invoicing and payments</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="automated_processes" value="supplier_communications">
+                                <span>Supplier communications</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="automated_processes" value="demand_forecasting">
+                                <span>Demand forecasting</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="automated_processes" value="reordering_procurement">
+                                <span>Reordering / procurement</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="automated_processes" value="crm">
+                                <span>Customer relationship management</span>
+                            </label>
+                            </div>
+                        </div>
+                    </div>
+                        </fieldset>
+                    </div>
+
+                    <!-- Section 7: Challenges & Improvement Areas -->
+                    <div class="survey-section" data-section="7" data-section-name="Challenges & Improvement Areas">
+                        <fieldset class="form-section">
+                            <legend>Section 7: Challenges & Improvement Areas</legend>
+                    
+                    <div class="question-group">
+                        <label class="question-label">What are your top 3 supply chain pain points? (Select up to 3)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="high_shipping_costs">
+                                <span>High shipping and freight costs</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="long_lead_times">
+                                <span>Long lead times and delays</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="demand_forecasting">
+                                <span>Difficulty forecasting demand</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="cash_flow">
+                                <span>Cash flow and working capital constraints</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="visibility">
+                                <span>Lack of visibility into supply chain</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="supplier_performance">
+                                <span>Poor supplier performance</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="excess_inventory">
+                                <span>Excess or obsolete inventory</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="rising_costs">
+                                <span>Rising product costs from suppliers</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="currency_fluctuation">
+                                <span>Currency fluctuation impacts</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="customs_compliance">
+                                <span>Customs and compliance issues</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="pain_points" value="other">
+                                <span>Other:</span>
+                                <input type="text" name="pain_points_other" class="other-input" placeholder="Please specify">
+                            </label>
+                            </div>
+                        </div>
+                    </div>
+                        </fieldset>
+                    </div>
+
+                </div>
+                <!-- End of Survey Sections -->
+
+                <!-- Navigation Controls -->
+                <div class="survey-navigation" role="navigation" aria-label="Survey navigation">
+                    <button type="button" id="prev-btn" class="nav-button nav-button-prev" style="display: none;" aria-label="Go to previous section">
+                        ← Previous
+                    </button>
+                    <button type="button" id="next-btn" class="nav-button nav-button-next" aria-label="Go to next section">
+                        Next →
+                    </button>
+                    <button type="submit" id="submit-btn" class="submit-button" style="display: none;" aria-label="Submit questionnaire">
+                        Submit Questionnaire
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Coming Soon Section -->
+        <section class="coming-soon-section" aria-labelledby="coming-soon-heading">
+            <h2 id="coming-soon-heading" class="coming-soon-heading">Coming Soon</h2>
+            <div class="coming-soon-grid">
+                <article class="coming-soon-item">
+                    <div class="coming-soon-item-content">
+                        <h3 class="coming-soon-item-title">Maximize Margins with AI‑Driven Pricing</h3>
+                        <p class="coming-soon-item-text">Automatically calculate landed costs, forecast demand, and set smart prices across your catalog. <strong>Protect margin</strong>, <strong>win more deals</strong>, and <strong>move inventory faster</strong>.</p>
+                        <p class="coming-soon-item-text"><em>Be the first to try it.</em></p>
+                        <a href="#questionnaire-form" class="submit-button" aria-label="Join the waitlist for AI pricing optimization">Get Early Access</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 BETOBE. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
